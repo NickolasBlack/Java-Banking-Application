@@ -1,0 +1,586 @@
+Nickolas Black
+CISC 3115
+Homework 7: Bank Accounts - Using Inheritance, Polymorphism, Abstract Classes, and Methods
+
+****************************************************************************************************
+
+		Database of Accounts
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+
+Lewis Hamilton       123456789    472815     Savings         Open       $  152,343.55
+Lewis Hamilton       123456789    583920     Checking        Open       $   45,246.25
+Lewis Hamilton       123456789    837462     CD              Open       $  352,451.25     07/19/2026
+Lewis Hamilton       123456789    394875     Checking        Open       $  283,719.25
+Ben Miesalas         234567890    983204     Checking        Open       $   87,528.25
+Ben Miesalas         234567890    728391     CD              Open       $  283,725.29     09/21/2027
+Tom Brady            345678901    625947     CD              Open       $  229,384.39     03/01/2026
+Tom Brady            345678901    620447     Checking        Open       $   77,219.39
+Tom Brady            345678901    749182     Savings         Open       $   65,264.42
+Anne Hathaway        456789012    194382     Savings         Open       $   45,230.13
+Anne Hathaway        456789012    857293     Checking        Open       $  118,538.00
+Anne Hathaway        456789012    193840     CD              Open       $  118,538.00     09/11/2023
+Max Verstappen       567890123    839201     Checking        Open       $  125,628.75
+Max Verstappen       567890123    374623     Savings         Open       $  162,537.32
+LeVar Burton         678901234    572394     CD              Open       $   99,293.34     12/25/2026
+LeVar Burton         678901234    391472     Savings         Open       $   40,523.65
+LeVar Burton         678901234    837463     CD              Open       $   19,384.34     10/11/2026
+LeVar Burton         678901234    938472     Savings         Open       $   40,523.65
+Patrick Mahomes      789012345    310482     Savings         Open       $   76,352.40
+Patrick Mahomes      128374950    485720     Savings         Open       $  938,462.38
+Patrick Mahomes      128374950    369384     CD              Open       $    4,923.38     07/24/2029
+Patrick Mahomes      128374950    482377     Checking        Open       $   37,462.38
+Barack Obama         890123456    429176     Checking        Open       $  263,513.00
+Barack Obama         890123456    364821     CD              Open       $   16,235.30     06/30/2029
+Leonardo DiCaprio    894648589    593842     CD              Open       $   52,983.23     07/04/2024
+Lamar Jackson        901234567    285601     CD              Open       $  152,934.23     11/27/2025
+Lamar Jackson        901234567    671492     Checking        Open       $   45,734.25
+Kate Blanchett       112233445    617843     Savings         Open       $  209,558.65
+Kate Blanchett       223344556    764901     Checking        Open       $   34,210.80
+Kate Blanchett       223344556    873592     CD              Open       $   63,748.34     11/02/2024
+Alexander Hamilton   253646739    852490     CD              Open       $    1,348.34     10/31/2030
+Alexander Hamilton   253646739    374649     CD              Open       $   84,736.34     08/19/2024
+Beyoncé Knowles      473629139    485920     Savings         Open       $   36,482.21
+Beyoncé Knowles      374637193    847362     Savings         Open       $  465,783.13
+Beyoncé Knowles      374637193    847765     Checking        Open       $  498,722.13
+Kevin Estre          374638239    383743     Savings         Open       $   93,872.40
+Kevin Estre          374638239    293845     Checking        Open       $   12,000.40
+Kevin Estre          374638239    746583     Checking        Open       $  384,673.00
+Kevin Estre          374638239    474638     CD              Open       $  137,462.30     05/05/2025
+Matthew Holliday     998877665    555001     Savings         Open       $   50,210.00
+Matthew Holliday     998877665    555002     Checking        Open       $    1,500.50
+Matthew Holliday     998877665    555003     CD              Open       $   10,000.00     04/12/2028
+Katherine Drakeley   887766554    555004     Savings         Open       $   75,200.75
+Katherine Drakeley   887766554    555005     Checking        Open       $  182,300.00
+Katherine Drakeley   887766554    555006     CD              Open       $   25,000.00     09/09/2029
+
+Total Checking Account Balance: $2,197,996.35
+Total Savings Account Balance: $2,452,344.64
+Total CD Account Balance: $1,652,148.07
+****************************************************************************************************
+                                                     Number of Checking Accounts: 15
+                                                      Number of Savings Accounts: 14
+                                                           Number of CD Accounts: 16
+
+                                                        Total Number of Accounts: 45
+                                                    Total Assets Under Mangement: $6,302,489.06
+
+****************************************************************************************************
+Transaction Requested: Balance
+Client Name: Kevin Estre		Account Number: 474638
+Account Type: CD			Maturity Date: 05/05/2025
+Current Balance: $137,462.30
+
+Transaction Requested: Balance
+Client Name: Max Verstappen		Account Number: 374623
+Account Type: Savings
+Current Balance: $162,537.32
+
+Transaction Requested: Balance
+Client Name:    		Account Number: 111111
+Account Type:  
+Error: Account Number: 111111 does not exist
+
+Transaction Requested: Balance
+Client Name: Anne Hathaway		Account Number: 857293
+Account Type: Checking
+Current Balance: $118,538.00
+
+Transaction Requested: Deposit
+Client Name: Kevin Estre		Account Number: 474638
+Account Type: CD			Maturity Date: 12/08/2026
+Account Balance: $137,462.30		| Amount to Deposit: $63,000.00
+New Balance: $200,462.30
+
+Transaction Requested: Deposit
+Client Name: Ben Miesalas		Account Number: 983204
+Account Type: Checking
+Account Balance: $87,528.25		| Amount to Deposit: $5,900.00
+New Balance: $93,428.25
+
+Transaction Requested: Deposit
+Client Name: Lewis Hamilton		Account Number: 472815
+Account Type: Savings
+Account Balance: $152,343.55		| Amount to Deposit: $46,000.00
+New Balance: $198,343.55
+
+Transaction Requested: Deposit
+Client Name: Kevin Estre		Account Number: 474638
+Account Type: CD			Maturity Date: 12/08/2026
+Error: Maturity date: 12/08/2026 not reached
+
+Transaction Requested: Deposit
+Client Name:    		Account Number: 222222
+Account Type:  
+Error: Account Number : 222222 does not exist
+
+Transaction Requested: Deposit
+Client Name: Max Verstappen		Account Number: 839201
+Account Type: Checking
+Error: $-63,400.00 is an invalid amount
+
+Transaction Requested: Withdrawl
+Client Name: Kevin Estre		Account Number: 746583
+Account Type: Checking
+Account Balance: $384,673.00		| Amount to Withdraw: $55,800.00
+New Balance: $328,873.00
+
+Transaction Requested: Withdrawl
+Client Name: Kate Blanchett		Account Number: 617843
+Account Type: Savings
+Account Balance: $209,558.65		| Amount to Withdraw: $196,000.00
+New Balance: $13,558.65
+
+Transaction Requested: Withdrawl
+Client Name: Anne Hathaway		Account Number: 193840
+Account Type: CD			Maturity Date: 03/11/2025
+Account Balance: $118,538.00		| Amount to Withdraw: $67,500.00
+New Balance: $51,038.00
+
+Transaction Requested: Withdrawl
+Client Name: Matthew Holliday		Account Number: 555002
+Account Type: Checking
+Account Balance: $1,500.50		| Amount to Withdraw: $500.00
+New Balance: $999.00
+
+Transaction Requested: Withdrawl
+Client Name: LeVar Burton		Account Number: 391472
+Account Type: Savings
+Account Balance: $40,523.65		| Amount to Withdraw: $40,523.65
+New Balance: $0.00
+
+Transaction Requested: Withdrawl
+Client Name:    		Account Number: 333333
+Account Type:  
+Error: Account Number: 333333 does not exist
+Balance: $0.00		| Amount to Withdraw: $4,600.00
+
+Transaction Requested: Withdrawl
+Client Name: Max Verstappen		Account Number: 374623
+Account Type: Savings
+Error: $-49,300.00 is an invalid amount
+Balance: $162,537.32		| Amount to Withdraw: $-49,300.00
+
+Transaction Requested: Withdrawl
+Client Name: Tom Brady		Account Number: 620447
+Account Type: Checking
+Error: Insufficient Funds w/ transaction fee
+Balance: $77,219.39		| Amount to Withdraw: $99,999.00
+
+Transaction Requested: Withdrawl
+Client Name: Ben Miesalas		Account Number: 728391
+Account Type: CD			Maturity Date: 09/21/2027
+Error: Maturity date 09/21/2027 not reached
+Balance: $283,725.29		| Amount to Withdraw: $47,960.00
+
+Transaction Requested: Clear Check
+Client Name: Kevin Estre		Account Number: 746583
+Account Type: Checking
+Check Amount: $259,000.00 - Date: 11/05/2025
+Account Balance: $328,873.00		| New Balance: $69,873.00
+
+Transaction Requested: Clear Check
+Client Name: Barack Obama		Account Number: 429176
+Account Type: Checking
+Check Amount: $77,063.00 - Date: 01/13/2026
+Error: Post-dated Check
+
+Transaction Requested: Clear Check
+Client Name: Max Verstappen		Account Number: 839201
+Account Type: Checking
+Check Amount: $48,960.00 - Date: 01/06/2025
+Error: Check older than 6 Months
+
+Transaction Requested: Clear Check
+Client Name: Lewis Hamilton		Account Number: 583920
+Account Type: Checking
+Check Amount: $45,246.25 - Date: 10/31/2025
+Account Balance: $45,246.25		| New Balance: $0.00
+
+Transaction Requested: Clear Check
+Client Name: Anne Hathaway		Account Number: 194382
+Account Type:  
+Check Amount: $89,630.00 - Date: 09/25/2025
+Error: Account Number: 194382 is not a checking account
+
+Transaction Requested: Clear Check
+Client Name: Kevin Estre		Account Number: 293845
+Account Type: Checking
+Check Amount: $15,000.00 - Date: 08/22/2025
+Error: Insufficient funds - $2.50 fee charged
+
+Transaction Requested: Clear Check
+Client Name:    		Account Number: 555555
+Account Type:  
+Check Amount: $1,400.00 - Date: 11/10/2025
+Error: Account Number: 555555 does not exist
+
+Transaction Requested: Open New Account
+Client Name: Lea Seydoux		Account Number: 777777
+Account Type: Checking
+Account Created - 
+Lea Seydoux          154602973    777777     Checking        Open       $        0.00
+
+Transaction Requested: Open New Account
+Client Name: Melanie Laurent		Account Number: 847261
+Account Type: CD
+Account Created - 
+Melanie Laurent      911007323    847261     CD              Open       $  175,000.00     12/08/2026
+
+Transaction Requested: Open New Account
+Client Name: Melanie Laurent		Account Number: 844861
+Account Type: Checking
+Account Created - 
+Melanie Laurent      911007323    844861     Checking        Open       $        0.00
+
+Transaction Requested: Open New Account
+Client Name: Sharon McLeod		Account Number: 193840
+Account Type: Savings
+Error: Account Number: 193840 already exists
+
+Transaction Requested: Open New Account
+Client Name: Melanie Laurent		Account Number: 789311
+Account Type: Savings
+Account Created - 
+Melanie Laurent      911007323    789311     Savings         Open       $        0.00
+
+Transaction Requested: Open New Account
+Client Name: Max Verstappen		Account Number: 874562
+Account Type: CD
+Account Created - 
+Max Verstappen       567890123    874562     CD              Open       $  200,000.00     06/08/2027
+
+Transaction Requested: Deposit
+Client Name: Lea Seydoux		Account Number: 777777
+Account Type: Checking
+Account Balance: $0.00		| Amount to Deposit: $6,000.00
+New Balance: $6,000.00
+
+Transaction Requested: Balance
+Client Name: Melanie Laurent		Account Number: 847261
+Account Type: CD			Maturity Date: 12/08/2026
+Current Balance: $175,000.00
+
+Transaction Requested: Withdrawl
+Client Name: Max Verstappen		Account Number: 874562
+Account Type: CD			Maturity Date: 06/08/2027
+Error: Maturity date 06/08/2027 not reached
+Balance: $200,000.00		| Amount to Withdraw: $86,000.00
+
+Transaction Requested: Deposit
+Client Name: Melanie Laurent		Account Number: 789311
+Account Type: Savings
+Account Balance: $0.00		| Amount to Deposit: $85,600.00
+New Balance: $85,600.00
+
+Transaction Requested: Clear Check
+Client Name: Lea Seydoux		Account Number: 777777
+Account Type: Checking
+Check Amount: $5,000.00 - Date: 08/04/2025
+Account Balance: $6,000.00		| New Balance: $1,000.00
+
+Transaction Requested: Withdrawl
+Client Name: Lea Seydoux		Account Number: 777777
+Account Type: Checking
+Account Balance: $1,000.00		| Amount to Withdraw: $300.00
+New Balance: $698.50
+
+Transaction Requested: Close Account
+Client Name: Lewis Hamilton		Account Number: 583920
+Account Type: Checking
+Account 583920 is now closed
+
+Transaction Requested: Close Account
+Client Name: LeVar Burton		Account Number: 391472
+Account Type: Savings
+Account 391472 is now closed
+
+Transaction Requested: Close Account
+Client Name: Max Verstappen		Account Number: 839201
+Account Type: Checking
+Error: Account 839201 has a balance of $125,628.75
+
+Transaction Requested: Close Account
+Client Name: Melanie Laurent		Account Number: 844861
+Account Type: Checking
+Account 844861 is now closed
+
+Transaction Requested: Close Account
+Client Name: Lewis Hamilton		Account Number: 583920
+Account Type: Checking
+Error: Account 583920 is already closed
+
+Transaction Requested: Close Account
+Client Name:    		Account Number: 333333
+Account Type:  
+Error: Account Number: 333333 does not exist
+
+Transaction Requested: Re-Open Account
+Client Name: LeVar Burton		Account Number: 391472
+Account Type: Savings
+Account 391472 is now re-open
+
+Transaction Requested: Re-Open Account
+Client Name: Kevin Estre		Account Number: 746583
+Account Type: Checking
+Error: Account 746583 is already open
+
+Transaction Requested: Re-Open Account
+Client Name:    		Account Number: 444444
+Account Type:  
+Error: Account Number: 444444 does not exist
+
+Transaction Requested: Delete Account
+Client Name: LeVar Burton		Account Number: 391472
+Account Type: Savings
+Account 391472 deleted
+
+Transaction Requested: Delete Account
+Client Name:    		Account Number: 999999
+Account Type:  
+Error: Account Number: 999999 does not exist
+
+Transaction Requested: Delete Account
+Client Name: Max Verstappen		Account Number: 874562
+Account Type: CD
+Error: Account 874562 has a balance of $200,000.00
+
+****************************************************************************************************
+Transaction Requested: Account Info
+Client: Lewis Hamilton		SSN: 123456789
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+
+Lewis Hamilton       123456789    472815     Savings         Open       $  198,343.55
+Lewis Hamilton       123456789    583920     Checking        Closed     $        0.00
+Lewis Hamilton       123456789    837462     CD              Open       $  352,451.25     07/19/2026
+Lewis Hamilton       123456789    394875     Checking        Open       $  283,719.25
+
+                                                      Total Number of Accounts: : 4
+
+****************************************************************************************************
+Transaction Requested: Account Info
+Client: Lea Seydoux		SSN: 154602973
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+
+Lea Seydoux          154602973    777777     Checking        Open       $      698.50
+
+                                                      Total Number of Accounts: : 1
+
+****************************************************************************************************
+Transaction Requested: Account Info
+Client: Anne Hathaway		SSN: 456789012
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+
+Anne Hathaway        456789012    194382     Savings         Open       $   45,230.13
+Anne Hathaway        456789012    857293     Checking        Open       $  118,538.00
+Anne Hathaway        456789012    193840     CD              Open       $   51,038.00     03/11/2025
+
+                                                      Total Number of Accounts: : 3
+
+****************************************************************************************************
+Transaction Requested: Account Info
+
+No Accounts found for SSN: 121212121
+
+****************************************************************************************************
+Transaction Requested: Account Info History
+Client: Melanie Laurent		SSN: 911007323
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Melanie Laurent      911007323    847261     CD              Open       $  175,000.00     12/08/2026
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $    175,000.00       Done $175,000.00                          
+12/08/2025 Balance              $          0.00       Done $175,000.00                          
+12/08/2025 Account Info History $          0.00       Done $175,000.00                          
+
+****************************************************************************************************
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Melanie Laurent      911007323    844861     Checking        Closed     $        0.00
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $          0.00       Done      $0.00                          
+12/08/2025 Close Account        $          0.00       Done      $0.00                          
+12/08/2025 Account Info History $          0.00       Done      $0.00                          
+
+****************************************************************************************************
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Melanie Laurent      911007323    789311     Savings         Open       $   85,600.00
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $          0.00       Done      $0.00                          
+12/08/2025 Deposit              $     85,600.00       Done $85,600.00                          
+12/08/2025 Account Info History $          0.00       Done $85,600.00                          
+
+****************************************************************************************************
+                                                      Total Number of Accounts: : 3
+
+****************************************************************************************************
+Transaction Requested: Account Info History
+Client: Max Verstappen		SSN: 567890123
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Max Verstappen       567890123    839201     Checking        Open       $  125,628.75
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $    125,628.75       Done $125,628.75                          
+12/08/2025 Deposit              $    -63,400.00     Failed $125,628.75 $-63,400.00 is an invalid amount
+12/08/2025 Clear Check          $     48,960.00     Failed $125,628.75 Check older than 6 Months
+12/08/2025 Close Account        $          0.00     Failed $125,628.75 Account 839201 has a balance of $125,628.75
+12/08/2025 Account Info History $          0.00       Done $125,628.75                          
+
+****************************************************************************************************
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Max Verstappen       567890123    374623     Savings         Open       $  162,537.32
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $    162,537.32       Done $162,537.32                          
+12/08/2025 Balance              $          0.00       Done $162,537.32                          
+12/08/2025 Withdrawl            $    -49,300.00     Failed $162,537.32 $-49,300.00 is an invalid amount
+12/08/2025 Account Info History $          0.00       Done $162,537.32                          
+
+****************************************************************************************************
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Max Verstappen       567890123    874562     CD              Open       $  200,000.00     06/08/2027
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $    200,000.00       Done $200,000.00                          
+12/08/2025 Withdrawl            $     86,000.00     Failed $200,000.00 Maturity date 06/08/2027 not reached
+12/08/2025 Delete Account       $          0.00     Failed $200,000.00 Account 874562 has a balance of $200,000.00
+12/08/2025 Account Info History $          0.00       Done $200,000.00                          
+
+****************************************************************************************************
+                                                      Total Number of Accounts: : 3
+
+****************************************************************************************************
+Transaction Requested: Account Info History
+Client: Kevin Estre		SSN: 374638239
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Kevin Estre          374638239    383743     Savings         Open       $   93,872.40
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $     93,872.40       Done $93,872.40                          
+12/08/2025 Account Info History $          0.00       Done $93,872.40                          
+
+****************************************************************************************************
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Kevin Estre          374638239    293845     Checking        Open       $   11,997.90
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $     12,000.40       Done $12,000.40                          
+12/08/2025 Clear Check          $     15,000.00     Failed $11,997.90 Insufficient funds - $2.50 fee charged
+12/08/2025 Account Info History $          0.00       Done $11,997.90                          
+
+****************************************************************************************************
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Kevin Estre          374638239    746583     Checking        Open       $   69,873.00
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $    384,673.00       Done $384,673.00                          
+12/08/2025 Withdrawl            $     55,800.00       Done $328,873.00                          
+12/08/2025 Clear Check          $    259,000.00       Done $69,873.00                          
+12/08/2025 Re-Open Account      $          0.00     Failed $69,873.00 Account 746583 is already open
+12/08/2025 Account Info History $          0.00       Done $69,873.00                          
+
+****************************************************************************************************
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+Kevin Estre          374638239    474638     CD              Open       $  200,462.30     12/08/2026
+				******************** Account Transactions ********************
+Date       Transaction                   Amount     Status      Balance       Reason For Failure
+
+12/08/2025 Open New Account     $    137,462.30       Done $137,462.30                          
+12/08/2025 Balance              $          0.00       Done $137,462.30                          
+12/08/2025 Deposit              $     63,000.00       Done $200,462.30                          
+12/08/2025 Deposit              $     13,000.00     Failed $200,462.30 Maturity date: 12/08/2026 not reached
+12/08/2025 Account Info History $          0.00       Done $200,462.30                          
+
+****************************************************************************************************
+                                                      Total Number of Accounts: : 4
+
+****************************************************************************************************
+Transaction Requested: Account Info History
+Client:    		SSN:  
+
+No Accounts found for SSN: 343434343
+
+****************************************************************************************************
+
+		Database of Accounts
+
+Client Name          SSN          Acct Num   Acct Type       Status          Balance   Maturity Date
+
+Lewis Hamilton       123456789    472815     Savings         Open       $  198,343.55
+Lewis Hamilton       123456789    583920     Checking        Closed     $        0.00
+Lewis Hamilton       123456789    837462     CD              Open       $  352,451.25     07/19/2026
+Lewis Hamilton       123456789    394875     Checking        Open       $  283,719.25
+Ben Miesalas         234567890    983204     Checking        Open       $   93,428.25
+Ben Miesalas         234567890    728391     CD              Open       $  283,725.29     09/21/2027
+Tom Brady            345678901    625947     CD              Open       $  229,384.39     03/01/2026
+Tom Brady            345678901    620447     Checking        Open       $   77,219.39
+Tom Brady            345678901    749182     Savings         Open       $   65,264.42
+Anne Hathaway        456789012    194382     Savings         Open       $   45,230.13
+Anne Hathaway        456789012    857293     Checking        Open       $  118,538.00
+Anne Hathaway        456789012    193840     CD              Open       $   51,038.00     03/11/2025
+Max Verstappen       567890123    839201     Checking        Open       $  125,628.75
+Max Verstappen       567890123    374623     Savings         Open       $  162,537.32
+LeVar Burton         678901234    572394     CD              Open       $   99,293.34     12/25/2026
+LeVar Burton         678901234    837463     CD              Open       $   19,384.34     10/11/2026
+LeVar Burton         678901234    938472     Savings         Open       $   40,523.65
+Patrick Mahomes      789012345    310482     Savings         Open       $   76,352.40
+Patrick Mahomes      128374950    485720     Savings         Open       $  938,462.38
+Patrick Mahomes      128374950    369384     CD              Open       $    4,923.38     07/24/2029
+Patrick Mahomes      128374950    482377     Checking        Open       $   37,462.38
+Barack Obama         890123456    429176     Checking        Open       $  263,513.00
+Barack Obama         890123456    364821     CD              Open       $   16,235.30     06/30/2029
+Leonardo DiCaprio    894648589    593842     CD              Open       $   52,983.23     07/04/2024
+Lamar Jackson        901234567    285601     CD              Open       $  152,934.23     11/27/2025
+Lamar Jackson        901234567    671492     Checking        Open       $   45,734.25
+Kate Blanchett       112233445    617843     Savings         Open       $   13,558.65
+Kate Blanchett       223344556    764901     Checking        Open       $   34,210.80
+Kate Blanchett       223344556    873592     CD              Open       $   63,748.34     11/02/2024
+Alexander Hamilton   253646739    852490     CD              Open       $    1,348.34     10/31/2030
+Alexander Hamilton   253646739    374649     CD              Open       $   84,736.34     08/19/2024
+Beyoncé Knowles      473629139    485920     Savings         Open       $   36,482.21
+Beyoncé Knowles      374637193    847362     Savings         Open       $  465,783.13
+Beyoncé Knowles      374637193    847765     Checking        Open       $  498,722.13
+Kevin Estre          374638239    383743     Savings         Open       $   93,872.40
+Kevin Estre          374638239    293845     Checking        Open       $   11,997.90
+Kevin Estre          374638239    746583     Checking        Open       $   69,873.00
+Kevin Estre          374638239    474638     CD              Open       $  200,462.30     12/08/2026
+Matthew Holliday     998877665    555001     Savings         Open       $   50,210.00
+Matthew Holliday     998877665    555002     Checking        Open       $      999.00
+Matthew Holliday     998877665    555003     CD              Open       $   10,000.00     04/12/2028
+Katherine Drakeley   887766554    555004     Savings         Open       $   75,200.75
+Katherine Drakeley   887766554    555005     Checking        Open       $  182,300.00
+Katherine Drakeley   887766554    555006     CD              Open       $   25,000.00     09/09/2029
+Lea Seydoux          154602973    777777     Checking        Open       $      698.50
+Melanie Laurent      911007323    847261     CD              Open       $  175,000.00     12/08/2026
+Melanie Laurent      911007323    844861     Checking        Closed     $        0.00
+Melanie Laurent      911007323    789311     Savings         Open       $   85,600.00
+Max Verstappen       567890123    874562     CD              Open       $  200,000.00     06/08/2027
+
+Total Checking Account Balance: $1,747,727.10
+Total Savings Account Balance: $2,452,344.64
+Total CD Account Balance: $2,027,148.07
+****************************************************************************************************
+                                                     Number of Checking Accounts: 17
+                                                      Number of Savings Accounts: 15
+                                                           Number of CD Accounts: 18
+
+                                                        Total Number of Accounts: 50
+                                                    Total Assets Under Mangement: $6,227,219.81
+
+****************************************************************************************************
